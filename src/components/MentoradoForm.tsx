@@ -401,7 +401,7 @@ export default function MentoradoForm({ mentorado }: MentoradoFormProps) {
             id="tiktokPixelId"
             value={form.tiktokPixelId}
             onChange={(e) => updateField("tiktokPixelId", e.target.value)}
-            placeholder="DCLCHORC77USLG37TJ9G"
+            placeholder="DCLCHORC77U5LG37TJ9G"
             className="w-full rounded border border-zinc-700 bg-zinc-950 px-3 py-2 text-white focus:border-red-500 focus:outline-none"
           />
           <p className="text-xs text-zinc-400">

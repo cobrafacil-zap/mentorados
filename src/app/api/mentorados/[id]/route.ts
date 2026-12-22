@@ -53,6 +53,7 @@ export async function PUT(request: NextRequest, context: RouteContext) {
         corTexto: body.corTexto,
         corTextoSecundario: body.corTextoSecundario,
         pixelId: body.pixelId,
+        ...(body.tiktokPixelId !== undefined ? { tiktokPixelId: body.tiktokPixelId || null } : {}),
       },
     });
 

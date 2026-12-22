@@ -1,6 +1,7 @@
 "use client";
 
 import { MetaPixel, MetaPixelNoScript } from "./MetaPixel";
+import { TikTokPixel, trackTikTokEvent } from "./TikTokPixel";
 import { StorageImage } from "./StorageImage";
 
 // Shape local (espelha `model Mentorado` em prisma/schema.prisma).
@@ -27,6 +28,7 @@ interface MentoradoData {
   corTexto: string;
   corTextoSecundario: string;
   pixelId: string | null;
+  tiktokPixelId?: string | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -40,6 +42,7 @@ export function LandingPage({ mentorado }: LandingPageProps) {
     <>
       <MetaPixel pixelId={mentorado.pixelId} />
       <MetaPixelNoScript pixelId={mentorado.pixelId} />
+      <TikTokPixel pixelId={mentorado.tiktokPixelId} />
 
       <main className="flex min-h-screen flex-col font-sans">
         {/* Header vermelho */}
@@ -96,6 +99,11 @@ export function LandingPage({ mentorado }: LandingPageProps) {
               href={mentorado.linkCta}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackTikTokEvent("ClickButton", {
+                  description: "Clique no botão QUERO ENTRAR NO GRUPO",
+                })
+              }
               className="inline-block rounded-full px-8 py-4 text-xl md:text-2xl font-medium transition-transform hover:scale-105"
               style={{
                 backgroundColor: mentorado.corBotao,

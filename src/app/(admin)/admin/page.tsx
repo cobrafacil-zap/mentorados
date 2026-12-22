@@ -30,7 +30,8 @@ export default async function AdminDashboard() {
                 <th className="px-4 py-3">Slug / Subdomínio</th>
                 <th className="px-4 py-3">Template</th>
                 <th className="px-4 py-3">Status</th>
-                <th className="px-4 py-3">Pixel</th>
+                <th className="px-4 py-3">Pixel Meta</th>
+                <th className="px-4 py-3">Pixel TikTok</th>
                 <th className="px-4 py-3 text-right">Ações</th>
               </tr>
             </thead>
@@ -56,6 +57,7 @@ export default async function AdminDashboard() {
                     )}
                   </td>
                   <td className="px-4 py-3 text-zinc-400">{m.pixelId || "—"}</td>
+                  <td className="px-4 py-3 text-zinc-400">{m.tiktokPixelId || "—"}</td>
                   <td className="px-4 py-3 text-right">
                     <Link
                       href={`/admin/mentorados/${m.id}`}

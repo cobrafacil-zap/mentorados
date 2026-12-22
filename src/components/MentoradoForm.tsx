@@ -30,6 +30,7 @@ type Mentorado = {
   corTexto: string;
   corTextoSecundario: string;
   pixelId: string | null;
+  tiktokPixelId?: string | null;
   createdAt: Date;
   updatedAt: Date;
 };
@@ -53,6 +54,7 @@ const defaultValues = {
   corTexto: "#FFFFFF",
   corTextoSecundario: "#DADADA",
   pixelId: "",
+  tiktokPixelId: "",
 };
 
 const colorFields = [
@@ -389,6 +391,22 @@ export default function MentoradoForm({ mentorado }: MentoradoFormProps) {
             placeholder="1288586539700077"
             className="w-full rounded border border-zinc-700 bg-zinc-950 px-3 py-2 text-white focus:border-red-500 focus:outline-none"
           />
+        </div>
+      </div>
+
+      <div className="grid gap-6 md:grid-cols-2">
+        <div className="space-y-2">
+          <label htmlFor="tiktokPixelId" className="block text-sm font-medium">TikTok Pixel ID</label>
+          <input
+            id="tiktokPixelId"
+            value={form.tiktokPixelId}
+            onChange={(e) => updateField("tiktokPixelId", e.target.value)}
+            placeholder="DCLCHORC77USLG37TJ9G"
+            className="w-full rounded border border-zinc-700 bg-zinc-950 px-3 py-2 text-white focus:border-red-500 focus:outline-none"
+          />
+          <p className="text-xs text-zinc-400">
+            Dispara PageView ao abrir e evento ClickButton quando a pessoa clica no botão de entrar no grupo.
+          </p>
         </div>
       </div>
 

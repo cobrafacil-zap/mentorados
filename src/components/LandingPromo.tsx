@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MetaPixel, MetaPixelNoScript } from "./MetaPixel";
+import { TikTokPixel, trackTikTokEvent } from "./TikTokPixel";
 import { StorageImage } from "./StorageImage";
 import "./LandingPromo.css";
 
@@ -9,6 +10,7 @@ interface MentoradoBase {
   nome: string;
   linkCta: string;
   pixelId: string | null;
+  tiktokPixelId?: string | null;
   imagemUrl: string | null;
 }
 
@@ -117,6 +119,9 @@ export function LandingPromo({
   const spotsRef = useRef(config.spotsIniciais);
 
   const openOverlay = useCallback(() => {
+    trackTikTokEvent("ClickButton", {
+      description: "Clique no botão de entrar no grupo",
+    });
     setCountdown(3);
     setCopied(false);
     setOverlayOpen(true);
@@ -237,6 +242,7 @@ export function LandingPromo({
     <>
       <MetaPixel pixelId={mentorado.pixelId} />
       <MetaPixelNoScript pixelId={mentorado.pixelId} />
+      <TikTokPixel pixelId={mentorado.tiktokPixelId} />
 
       <div className="promo-root" style={rootStyle as never}>
         <div className="promo-urgencia">

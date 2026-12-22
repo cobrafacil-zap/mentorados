@@ -51,6 +51,7 @@ export async function POST(request: NextRequest) {
         corTexto: body.corTexto,
         corTextoSecundario: body.corTextoSecundario,
         pixelId: body.pixelId,
+        tiktokPixelId: body.tiktokPixelId || null,
       },
     });
 

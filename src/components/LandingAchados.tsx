@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, Children, Fragment } from "react";
 import { MetaPixel, MetaPixelNoScript } from "./MetaPixel";
+import { TikTokPixel, trackTikTokEvent } from "./TikTokPixel";
 import { StorageImage } from "./StorageImage";
 import { supabaseToR2 } from "@/lib/storage-url";
 import type { AchadosConfig } from "@/lib/templates";
@@ -10,6 +11,7 @@ interface MentoradoBase {
   nome: string;
   linkCta: string;
   pixelId: string | null;
+  tiktokPixelId?: string | null;
   imagemUrl: string | null;
 }
 
@@ -231,6 +233,9 @@ export function LandingAchados({ mentorado, config }: LandingAchadosProps) {
   const [copied, setCopied] = useState(false);
 
   const openOverlay = useCallback(() => {
+    trackTikTokEvent("ClickButton", {
+      description: "Clique no botão de entrar no grupo",
+    });
     setCountdown(3);
     setCopied(false);
     setOverlayOpen(true);
@@ -265,6 +270,7 @@ export function LandingAchados({ mentorado, config }: LandingAchadosProps) {
     <>
       <MetaPixel pixelId={mentorado.pixelId} />
       <MetaPixelNoScript pixelId={mentorado.pixelId} />
+      <TikTokPixel pixelId={mentorado.tiktokPixelId} />
 
       <div
         className="t2-root"
